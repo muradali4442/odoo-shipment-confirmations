@@ -1,0 +1,38 @@
+<odoo>
+    <record id="shipment_import_form" model="ir.ui.view">
+        <field name="model">stock.shipment.import</field>
+        <field name="arch" type="xml">
+            <form string="Import shipment confirmation">
+                <group>
+                    <field name="picking_id"/>
+                    <field name="upload" filename="filename"/>
+                    <field name="filename" invisible="1"/>
+                    <field name="preview" readonly="1" invisible="not upload"/>
+                    <field name="can_apply" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply reviewed confirmation"
+                            class="btn-primary" invisible="not can_apply"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="open_shipment_import" model="ir.actions.act_window">
+        <field name="name">Import shipment confirmation</field>
+        <field name="res_model">stock.shipment.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="picking_shipment_form" model="ir.ui.view">
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="inside">
+                <button name="%(open_shipment_import)d" type="action" string="Import shipment confirmation"
+                        groups="stock.group_stock_manager" context="{'default_picking_id': id}"
+                        invisible="picking_type_code != 'outgoing' or state not in ('assigned','done')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

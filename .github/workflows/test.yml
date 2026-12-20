@@ -1,0 +1,30 @@
+name: Odoo Inventory tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Start PostgreSQL
+        run: |
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .env
+          docker compose up -d --wait db
+      - name: Install, upgrade and test the add-on
+        run: |
+          set -o pipefail
+          for operation in -i -u; do
+            docker compose run --rm -T odoo odoo -d warehouse_ci "$operation" stock_shipment_confirmation --test-tags /stock_shipment_confirmation --stop-after-init 2>&1 | tee "$RUNNER_TEMP/odoo-tests.log"
+            grep -F 'Starting TestShipmentConfirmation.test_partial_and_replay' "$RUNNER_TEMP/odoo-tests.log"
+            grep -Eq '0 failed, 0 error\(s\) of [1-9][0-9]* tests' "$RUNNER_TEMP/odoo-tests.log"
+          done
+      - name: Stop disposable environment
+        if: always()
+        run: docker compose down -v

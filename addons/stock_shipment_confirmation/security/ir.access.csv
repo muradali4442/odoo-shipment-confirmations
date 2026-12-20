@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+shipment_import_manager,Import warehouse shipments,stock.shipment.import,stock.group_stock_manager,crud,
+shipment_receipt_manager,Read applied shipments,stock.shipment.receipt,stock.group_stock_manager,r,
+shipment_receipt_company,Shipment companies,stock.shipment.receipt,,crud,"[('company_id','in',company_ids)]"

@@ -1,0 +1,3 @@
+shipment_ref,delivery_ref,sku,ordered_qty,shipped_qty
+DEMO-SHIP-008,WH/OUT/DEMO-CHAIRS,DEMO-OFFICE-CHAIR,10,7
+DEMO-SHIP-008,WH/OUT/DEMO-CHAIRS,UNKNOWN-CHAIR,1,1
